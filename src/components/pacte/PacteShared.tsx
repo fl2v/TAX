@@ -9,20 +9,80 @@ export function formatMon(n: number, cur = 'DH', locale: 'en' | 'fr' | 'ar' = 'f
   return `${Math.round(n).toLocaleString(numLocale)} ${cur || 'DH'}`;
 }
 
-export const Sparkline: React.FC<{ data: number[]; color: string; label?: string }> = ({
-  data,
-  color,
-  label = '12-month trend',
-}) => {
+export const Sparkline: React.FC<{
+  data: number[];
+  color: string;
+  label?: string;
+  uid?: string;
+}> = ({ data, color, label = '12-month trend', uid = 'ind' }) => {
+  const width = 280;
+  const height = 82;
+  const padX = 8;
+  const padY = 10;
   const max = Math.max(...data);
   const min = Math.min(...data);
-  const points = data
-    .map((v, i) => `${i * 10},${28 - ((v - min) / (max - min || 1)) * 24}`)
-    .join(' ');
+  const range = max - min || 1;
+
+  const coords = data.map((v, i) => {
+    const x = padX + (i / Math.max(1, data.length - 1)) * (width - padX * 2);
+    const y = padY + (1 - (v - min) / range) * (height - padY * 2);
+    return { x, y };
+  });
+
+  const linePoints = coords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const first = coords[0];
+  const last = coords[coords.length - 1];
+  const areaPath =
+    coords.length > 0
+      ? `M ${first.x.toFixed(1)} ${(height - padY + 4).toFixed(1)} ` +
+        coords.map((p) => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') +
+        ` L ${last.x.toFixed(1)} ${(height - padY + 4).toFixed(1)} Z`
+      : '';
+  const gradId = `ind-area-${uid}`;
 
   return (
-    <svg width="110" height="30" role="img" aria-label={label}>
-      <polyline fill="none" stroke={color} strokeWidth="2" points={points} />
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="w-full h-[84px] overflow-visible"
+      role="img"
+      aria-label={label}
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.24" />
+          <stop offset="100%" stopColor={color} stopOpacity="0.02" />
+        </linearGradient>
+      </defs>
+      {[0.25, 0.55, 0.85].map((ratio) => {
+        const gy = (padY + ratio * (height - padY * 2)).toFixed(1);
+        return (
+          <line
+            key={ratio}
+            x1={padX}
+            y1={gy}
+            x2={width - padX}
+            y2={gy}
+            stroke="#2A0B0E"
+            strokeOpacity="0.09"
+            strokeDasharray="3 3"
+          />
+        );
+      })}
+      {areaPath && <path d={areaPath} fill={`url(#${gradId})`} />}
+      <polyline
+        fill="none"
+        stroke={color}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points={linePoints}
+      />
+      {last && (
+        <>
+          <circle cx={last.x} cy={last.y} r="5.5" fill={color} fillOpacity="0.2" />
+          <circle cx={last.x} cy={last.y} r="3" fill={color} stroke="#FFF8F8" strokeWidth="1.5" />
+        </>
+      )}
     </svg>
   );
 };
@@ -39,41 +99,69 @@ export const PacteIndicatorsList: React.FC = () => {
   const data = PACTE_DATA_L10N[locale];
 
   return (
-    <div className="space-y-2.5">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
       {PACTE_INDICATORS.map((ind, idx) => {
         const col = STATUS_COLOR[ind.status];
         const l10n = data.indicators[idx] ?? ind;
         return (
-          <div
+          <article
             key={ind.name}
-            className="bg-[#FFF8F8] border border-[#2A0B0E]/18 rounded-xl p-5 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 items-center shadow-[0_2px_10px_rgba(42,11,14,0.04)]"
+            className="flex flex-col gap-2.5 bg-[#F7ECEC]/65 border border-[#2A0B0E]/16 rounded-2xl p-3.5 shadow-[0_3px_14px_rgba(42,11,14,0.04)]"
           >
-            <div>
-              <div className="flex items-center flex-wrap gap-1.5">
-                <span
-                  className="inline-block w-3 h-3 rounded-[3px] shrink-0"
-                  style={{ backgroundColor: col }}
-                />
-                <strong className="text-[1rem] text-[#2A0B0E]">{l10n.name}</strong>
-                <span className="text-[#6B363B]">·</span>
-                <strong className="text-[0.82rem]" style={{ color: col }}>
-                  {copy.indStatus[ind.status]}
-                </strong>
+            {/* Top box: Visual trend chart */}
+            <div className="bg-[#FFF8F8] border border-[#2A0B0E]/16 rounded-xl p-4">
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="inline-block w-2.5 h-2.5 rounded-[3px] shrink-0"
+                      style={{ backgroundColor: col }}
+                    />
+                    <h4 className="font-pacte-display text-[1rem] font-extrabold text-[#2A0B0E] leading-snug">
+                      {l10n.name}
+                    </h4>
+                  </div>
+                  <span
+                    className="inline-block mt-1 text-[0.75rem] font-bold"
+                    style={{ color: col }}
+                  >
+                    {copy.indStatus[ind.status]} · {copy.indTrend}
+                  </span>
+                </div>
+                <div className="text-end shrink-0">
+                  <div className="font-pacte-display text-[1.45rem] leading-none font-extrabold text-[#C92A32] tabular-nums">
+                    {l10n.result}
+                  </div>
+                </div>
               </div>
-              <div className="text-[0.78rem] text-[#6B363B] mt-2">
-                {l10n.measure}. {copy.indObjective}{' '}
-                <strong className="text-[#2A0B0E]">{l10n.objective}</strong> · {copy.indFrequency}{' '}
-                {l10n.frequency} · {copy.indCommitment} {l10n.commitment} · {copy.indUpdated}{' '}
-                {l10n.updatedAt} · {copy.indSource} {l10n.source}
+
+              <div className="mt-1 pt-2 border-t border-[#2A0B0E]/10">
+                <Sparkline
+                  data={ind.history}
+                  color={col}
+                  label={`${l10n.name} — ${copy.indTrend}`}
+                  uid={`idx-${idx}`}
+                />
               </div>
             </div>
 
-            <div className="md:text-end font-bold tabular-nums">
-              <div className="text-[#2A0B0E]">{l10n.result}</div>
-              <small className="block text-[#6B363B] font-normal">{copy.indTrend}</small>
-              <Sparkline data={ind.history} color={col} label={copy.indTrend} />
+            {/* Bottom box: Structured 3-line details */}
+            <div className="flex-1 bg-[#FFF8F8] border border-[#2A0B0E]/16 rounded-xl p-4 text-[0.82rem] text-[#6B363B] space-y-1.5 flex flex-col justify-between">
+              <p className="text-[#2A0B0E] leading-snug">
+                {l10n.measure}
+              </p>
+              <p className="leading-snug">
+                <strong className="text-[#2A0B0E]">
+                  {copy.indObjective} {l10n.objective}
+                </strong>{' '}
+                · {copy.indFrequency} {l10n.frequency} · {copy.indCommitment} {l10n.commitment}
+              </p>
+              <p className="text-[0.76rem] pt-1 border-t border-[#2A0B0E]/10 leading-snug">
+                {copy.indUpdated} <strong className="text-[#2A0B0E]">{l10n.updatedAt}</strong> ·{' '}
+                {copy.indSource} {l10n.source}
+              </p>
             </div>
-          </div>
+          </article>
         );
       })}
     </div>

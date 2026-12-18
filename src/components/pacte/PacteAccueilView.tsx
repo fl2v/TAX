@@ -97,36 +97,13 @@ export const PacteAccueilView: React.FC<PacteAccueilViewProps> = ({
                 smallBig
               />
             </div>
-
-            {/* 4 direct entry doors */}
-            <PacteOtherDoors onSelectPage={onSelectPage} />
           </div>
 
           <div className="mt-8 bg-[#FFF8F8]/95 border border-[#2A0B0E]/18 rounded-2xl p-6 sm:p-7 shadow-[0_6px_24px_rgba(42,11,14,0.05)]">
-            <h3 className="font-pacte-display font-extrabold text-[1.5rem] text-[#2A0B0E] mb-3">
-              {copy.accueil.conceptTitle}
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              <div className="bg-[#FFF8F8] border border-[#2A0B0E]/18 rounded-xl p-5">
-                <b className="text-[#B5222A]">{copy.accueil.obj1Title}</b>
-                <p className="mt-1.5 text-[0.92rem] text-[#6B363B]">{copy.accueil.obj1Desc}</p>
-              </div>
-              <div className="bg-[#FFF8F8] border border-[#2A0B0E]/18 rounded-xl p-5">
-                <b className="text-[#B5222A]">{copy.accueil.obj2Title}</b>
-                <p className="mt-1.5 text-[0.92rem] text-[#6B363B]">{copy.accueil.obj2Desc}</p>
-              </div>
-              <div className="bg-[#FFF8F8] border border-[#2A0B0E]/18 rounded-xl p-5">
-                <b className="text-[#B5222A]">{copy.accueil.obj3Title}</b>
-                <p className="mt-1.5 text-[0.92rem] text-[#6B363B]">{copy.accueil.obj3Desc}</p>
-              </div>
-            </div>
-
-            <p className="text-[#6B363B] mt-3.5 text-[0.95rem]">{copy.accueil.audienceNote}</p>
-
-            <h3 className="font-pacte-display font-extrabold text-[1.5rem] text-[#2A0B0E] mt-10 mb-2">
+            <h3 className="font-pacte-display font-extrabold text-[clamp(1.5rem,3vw,2rem)] text-[#2A0B0E] mb-2">
               {copy.accueil.commitmentsTitle}
             </h3>
-            <p className="text-[#6B363B] mb-4 text-[0.95rem]">{copy.accueil.commitmentsSub}</p>
+            <p className="text-[#6B363B] mb-5 text-[0.95rem]">{copy.accueil.commitmentsSub}</p>
             <PacteIndicatorsList />
 
             <h3 className="font-pacte-display font-extrabold text-[1.5rem] text-[#2A0B0E] mt-10 mb-2">
@@ -163,6 +140,9 @@ export const PacteAccueilView: React.FC<PacteAccueilViewProps> = ({
               </table>
             </div>
             <p className="text-[0.78rem] text-[#6B363B]">{copy.accueil.trackingNote}</p>
+
+            {/* Direct entry doors moved to the bottom */}
+            <PacteOtherDoors skip="participer" onSelectPage={onSelectPage} />
           </div>
         </div>
       </main>

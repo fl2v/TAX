@@ -145,7 +145,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
     if (!trimmedUser || !password) {
       setErrorMessage(
-        'Veuillez saisir votre identifiant et votre mot de passe / الرجاء إدخال اسم المستخدم وكلمة المرور'
+        'Veuillez saisir votre identifiant et votre identifiant fiscal / الرجاء إدخال اسم المستخدم والمعرّف الضريبي'
       );
       return;
     }
@@ -199,7 +199,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       if (!response.ok || !data.ok || typeof data.token !== 'string') {
         setErrorMessage(
           data.error ||
-            'Veuillez saisir votre identifiant et votre mot de passe / الرجاء إدخال اسم المستخدم وكلمة المرور'
+            'Veuillez saisir votre identifiant et votre identifiant fiscal / الرجاء إدخال اسم المستخدم والمعرّف الضريبي'
         );
         return;
       }
@@ -266,10 +266,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
           </p>
 
           <p className="text-[12.5px] sm:text-[13px] text-[#6B363B] leading-relaxed">
-            <span>Veuillez saisir votre identifiant et votre mot de passe :</span>
+            <span>Veuillez saisir votre identifiant et votre identifiant fiscal :</span>
             <span className="mx-1.5 text-[#9B6B6F]">/</span>
             <span style={{ fontFamily: '"IBM Plex Sans Arabic", sans-serif' }} lang="ar">
-              الرجاء إدخال اسم المستخدم وكلمة المرور الخاصة بك
+              الرجاء إدخال اسم المستخدم والمعرّف الضريبي الخاص بك
             </span>
           </p>
 
@@ -310,15 +310,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             <input
               id="login-password"
               name="password"
-              type="password"
-              autoComplete="current-password"
+              type="text"
+              autoComplete="off"
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
                 if (errorMessage) setErrorMessage(null);
               }}
-              placeholder="Mot de passe / كلمة المرور"
-              aria-label="Mot de passe / كلمة المرور"
+              placeholder="Identifiant fiscal / المعرّف الضريبي"
+              aria-label="Identifiant fiscal / المعرّف الضريبي"
               className="w-full bg-transparent border-0 border-b border-[#D5B2B5] rounded-none px-0.5 py-2.5 text-[14px] text-[#2A0B0E] placeholder:text-[#8E5B60] focus:outline-none focus:border-[#C92A32] transition-colors"
             />
           </div>

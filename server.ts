@@ -73,7 +73,7 @@ async function startServer() {
       res.status(400).json({
         ok: false,
         error:
-          'Veuillez saisir votre identifiant et votre mot de passe / الرجاء إدخال اسم المستخدم وكلمة المرور',
+          'Veuillez saisir votre identifiant et votre identifiant fiscal / الرجاء إدخال اسم المستخدم والمعرّف الضريبي',
       });
       return;
     }
