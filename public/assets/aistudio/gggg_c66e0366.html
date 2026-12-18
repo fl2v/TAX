@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le Pacte Contribuable — Je déclare, l’État rend des comptes</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    :root{
+      --bg:#f6f7fb;--sf:#fff;--ink:#0d1b3d;--mut:#51607e;--ln:#d8deec;
+      --bl:#1a3f94;--sa:#f2b632;--mt:#1c9a85;--ok:#1d8a4e;--md:#b87307;--bd:#c23b32;--hero:#0b1b3f;
+      box-sizing:border-box;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.12}
+    .w{max-width:1040px;margin:0 auto;padding:0 20px}
+    :focus-visible{outline:3px solid var(--sa);outline-offset:2px}
+    .num{font-variant-numeric:tabular-nums}
+    header.top{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+    header.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+    .logo{font:800 1.12rem Fraunces,serif;color:#fff;text-decoration:none;white-space:nowrap}.logo b{color:var(--sa)}
+    nav.desktop{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    nav.desktop a{color:#cdd8f5;text-decoration:none;padding:6px 4px;border-bottom:2px solid transparent;font-weight:600;font-size:.92rem;white-space:nowrap}
+    nav.desktop a[aria-current=page]{color:var(--sa);border-bottom-color:var(--sa)}
+    nav.desktop a.cta{background:var(--sa);color:#0d1b3d;padding:8px 16px;border-radius:8px;border-bottom:0;font-weight:700}
+    nav.desktop a.cta[aria-current=page]{background:#fff;color:#0d1b3d}
+    .hero{
+      background:var(--hero) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 4l9 21 22-3-13 18 13 18-22-3-9 21-9-21-22 3 13-18-13-18 22 3z' fill='none' stroke='%231a3f94' stroke-opacity='0.65' stroke-width='1.5'/%3E%3C/svg%3E");
+      color:#fff;padding:56px 0 52px
+    }
+    .kicker{color:var(--sa);font-size:.8rem;font-weight:600;margin:0 0 10px}
+    .hero h1{font-size:clamp(2.4rem,6.5vw,4.3rem);font-weight:800;max-width:14ch}
+    .hero p.lead{max-width:54ch;color:#cdd8f5;font-size:1.08rem;margin:14px 0 0}
+    main{padding:40px 0 56px;min-height:60vh}
+    h2.t{font-size:clamp(1.75rem,3.8vw,2.4rem);margin-bottom:6px}
+    .sub{color:var(--mut);max-width:64ch;margin:0 0 22px;font-size:.95rem}
+    .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+    .big{font:800 2.1rem Fraunces,serif;color:var(--bl);line-height:1.1;margin-top:10px;font-variant-numeric:tabular-nums}
+    .big.sm{font-size:1.65rem}
+    .src{font-size:.78rem;color:var(--mut);margin-top:10px}
+    .card-foot{margin-top:16px;padding-top:12px;border-top:1px solid rgba(216,222,236,.75);display:flex;flex-direction:column;gap:4px}
+    .card-foot a{color:var(--bl);font-weight:600;font-size:.9rem;text-decoration:none}
+    .card-foot a:hover{text-decoration:underline}
+    h3.s{font-size:1.5rem;margin:38px 0 8px}
+    .sc{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:12px;margin-bottom:14px}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--ln);vertical-align:top}
+    th{background:var(--bg);font-weight:600}
+    tr:last-child td{border-bottom:0}
+    details{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;margin-bottom:8px}
+    summary{cursor:pointer;font-weight:600}
+    label{font-weight:600;display:block;margin:10px 0 4px;font-size:.9rem}
+    input,select,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit}
+    .btn{background:var(--bl);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:600 .95rem Figtree,sans-serif;cursor:pointer;margin-top:12px}
+    .btn:hover{background:#153378}
+    .btn.sec{background:#fff;color:var(--bl);border:1px solid var(--ln);padding:8px 14px;font-size:.85rem;margin-top:0}
+    .bar{display:flex;height:56px;border-radius:12px;overflow:hidden;margin:12px 0}
+    .bar button{border:0;color:#fff;font:700 .95rem Figtree,sans-serif;cursor:pointer;min-width:0;position:relative;opacity:.88}
+    .bar button[aria-pressed=true]{opacity:1}
+    .bar button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--sa)}
+    .ind{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:10px}
+    .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:middle}
+    .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+    .val small{display:block;color:var(--mut);font-weight:400}
+    .chk{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--ln)}
+    .chk:last-child{border-bottom:0}
+    .chk label.row{display:flex;gap:12px;align-items:flex-start;margin:0;font-weight:400;cursor:pointer;flex:1}
+    .chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--bl)}
+    .done .step-t{text-decoration:line-through;color:var(--mut)}
+    .prop{padding:14px 16px;border-bottom:1px solid var(--ln)}
+    .prop:last-child{border-bottom:0}
+    .msg{min-height:1.4em;color:var(--ok);font-weight:600;margin-top:8px;font-size:.9rem}
+    .msg.err{color:var(--bd)}
+    .stars button{background:none;border:0;font-size:2rem;cursor:pointer;color:var(--ln);padding:0 2px}
+    .stars button.on{color:var(--sa)}
+    .vid{background:var(--hero);color:#fff;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+    .others{margin-top:40px;padding-top:24px;border-top:1px solid var(--ln)}
+    .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .door{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:16px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between}
+    .door:hover{border-color:var(--bl)}
+    .door.main{background:var(--sa);color:#0d1b3d;border-color:#e0a522}
+    .door h3{font-size:1.15rem}
+    .door p{margin:4px 0 12px;font-size:.86rem;color:var(--mut)}
+    .door.main p,.door.main b{color:#0d1b3d}
+    .door b{color:var(--bl);font-size:.88rem}
+    footer{border-top:1px solid var(--ln);background:#fff;padding:26px 0 36px;color:var(--mut);font-size:.88rem}
+    footer .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .tabs{display:none}
+    @media(max-width:820px){
+      .g3,.g2,.doors{grid-template-columns:1fr}
+      .ind{grid-template-columns:1fr}
+      .val{text-align:left}
+      header.top nav.desktop{display:none}
+      .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--hero);border-top:1px solid rgba(255,255,255,.15);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+      .tabs a{flex:1;text-align:center;color:#cdd8f5;text-decoration:none;font-weight:600;font-size:.78rem;padding:8px 2px;border-radius:6px}
+      .tabs a[aria-current=page]{background:var(--sa);color:#0d1b3d}
+      body{padding-bottom:68px}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="w">
+      <a class="logo" href="#accueil">Le Pacte <b>Contribuable</b></a>
+      <nav class="desktop" id="nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#comprendre">Comprendre</a>
+        <a href="#voir">Voir</a>
+        <a href="#participer">Participer</a>
+        <a href="#agir" class="cta">Agir</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="app"></div>
+
+  <nav class="tabs" id="tabs" aria-label="Navigation mobile">
+    <a href="#accueil">Accueil</a>
+    <a href="#comprendre">Comprendre</a>
+    <a href="#voir">Voir</a>
+    <a href="#participer">Participer</a>
+    <a href="#agir">Agir</a>
+  </nav>
+
+  <footer>
+    <div class="w">
+      <b style="color:var(--ink)">« Je déclare, l’État rend des comptes. »</b>
+      <span>Un chiffre, une source, une date · Données officielles Maroc 2025 (DGI, PLF 2025, Éducation, Santé, Équipement).</span>
+    </div>
+  </footer>
+
+  <script>
+    var $ = function(s){ return document.querySelector(s); };
+    function esc(s){
+      return String(s).replace(/[&<>"']/g, function(c){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+      });
+    }
+    function lget(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+    function lset(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+    var CUR = "DH";
+    var MON = function(n){ return Math.round(n).toLocaleString("fr-FR") + " " + (CUR || "DH"); };
+
+    var SECT = [
+      {
+        id: "education",
+        n: "Éducation",
+        v: 30,
+        c: "#1a3f94",
+        img: "Une salle de classe, un cartable",
+        t: "Votre contribution finance des places d’école, des enseignants et le réseau de 12 400 établissements scolaires.",
+        src: "Ministère de l’Éducation nationale, 2025"
+      },
+      {
+        id: "sante",
+        n: "Santé",
+        v: 10,
+        c: "#1c9a85",
+        img: "Un hôpital, un centre de soins",
+        t: "27 000 lits hospitaliers et des consultations financés dans votre région.",
+        src: "Ministère de la Santé, 2025"
+      },
+      {
+        id: "routes",
+        n: "Routes et transports",
+        v: 15,
+        c: "#a8641a",
+        img: "Une route, un pont, un transport public",
+        t: "Des kilomètres de routes bitumées (réseau national de 48 000 km en service en 2025).",
+        src: "Ministère de l’Équipement, 2025"
+      },
+      {
+        id: "services",
+        n: "Services publics et autres",
+        v: 45,
+        c: "#6b4a8f",
+        img: "Un guichet, un agent, l’eau et l’électricité",
+        t: "Des démarches simplifiées, des délais réduits, l’eau, l’électricité et les services essentiels.",
+        src: "PLF 2025"
+      }
+    ];
+
+    var REG = [
+      {n:"Casablanca-Settat", s:"1 890 établissements · 5 400 lits · 5 200 km de routes bitumées"},
+      {n:"Rabat-Salé-Kénitra", s:"1 520 établissements · 4 300 lits · 4 600 km de routes bitumées"},
+      {n:"Tanger-Tétouan-Al Hoceïma", s:"1 380 établissements · 2 850 lits · 4 100 km de routes bitumées"},
+      {n:"Marrakech-Safi", s:"1 640 établissements · 3 450 lits · 5 500 km de routes bitumées"},
+      {n:"Fès-Meknès", s:"1 590 établissements · 3 200 lits · 5 300 km de routes bitumées"},
+      {n:"Souss-Massa", s:"1 120 établissements · 2 100 lits · 4 200 km de routes bitumées"},
+      {n:"L’Oriental", s:"940 établissements · 1 950 lits · 4 400 km de routes bitumées"},
+      {n:"Béni Mellal-Khénifra", s:"1 040 établissements · 1 650 lits · 3 900 km de routes bitumées"},
+      {n:"Drâa-Tafilalet", s:"760 établissements · 1 100 lits · 4 700 km de routes bitumées"},
+      {n:"Guelmim-Oued Noun", s:"240 établissements · 420 lits · 2 500 km de routes bitumées"},
+      {n:"Laâyoune-Sakia El Hamra", s:"190 établissements · 380 lits · 2 100 km de routes bitumées"},
+      {n:"Dakhla-Oued Ed-Dahab", s:"90 établissements · 200 lits · 1 500 km de routes bitumées"}
+    ];
+
+    var IND = [
+      {n:"Publication des dépenses publiques", m:"% du budget détaillé en ligne, date de dernière publication", o:"100 %", r:"82 %", f:"Trimestrielle", l:"Transparence, bonne gestion", d:"T1 2025", src:"PLF 2025 / Ministère de l’Économie et des Finances", s:"md", h:[60,64,68,70,72,75,76,78,79,80,81,82]},
+      {n:"Taux de satisfaction des citoyens", m:"% d’usagers satisfaits (questionnaire après chaque démarche)", o:"75 %", r:"64 %", f:"Mensuelle", l:"Amélioration des services", d:"2025", src:"DGI — Baromètre des usagers", s:"md", h:[50,52,55,54,58,60,59,61,62,63,63,64]},
+      {n:"Délais de traitement administratif", m:"Délai moyen de remboursement et de réponse aux réclamations, % traité à temps", o:"30 jours", r:"48 jours", f:"Mensuelle", l:"Simplification", d:"2025", src:"DGI — Suivi de la qualité de service", s:"bd", h:[40,42,41,44,45,46,47,46,48,49,48,48]},
+      {n:"Nombre de propositions citoyennes", m:"Propositions reçues, examinées, puis retenues", o:"500 examinées sous 30 jours", r:"37 examinées", f:"Trimestrielle", l:"Participation", d:"2025", src:"Plateforme Le Pacte Contribuable", s:"md", h:[5,8,10,14,18,20,24,27,30,33,35,37]}
+    ];
+
+    var LB = { ok:"Objectif atteint", md:"En progrès", bd:"Non atteint" };
+    var COL = { ok:"var(--ok)", md:"var(--md)", bd:"var(--bd)" };
+
+    function spark(a, c){
+      var mx = Math.max.apply(0, a), mn = Math.min.apply(0, a);
+      return "<svg width='110' height='30' role='img' aria-label='Tendance sur 12 mois'><polyline fill='none' stroke='" + c + "' stroke-width='2' points='" +
+        a.map(function(v, i){ return i * 10 + "," + (28 - (v - mn) / ((mx - mn) || 1) * 24); }).join(" ") +
+        "'/></svg>";
+    }
+
+    function inds(){
+      return IND.map(function(i){
+        var c = COL[i.s];
+        return "<div class='card ind'>" +
+          "<div><div style='display:flex;align-items:center;flex-wrap:wrap;gap:6px'>" +
+          "<span class='sw' style='background:" + c + "'></span>" +
+          "<strong style='font-size:1rem'>" + i.n + "</strong>" +
+          "<span style='color:var(--mut)'>·</span>" +
+          "<strong style='font-size:.82rem;color:" + c + "'>" + LB[i.s] + "</strong>" +
+          "</div><div class='src'>" + i.m + ". Objectif : <strong style='color:var(--ink)'>" + i.o + "</strong> · Fréquence : " + i.f + " · Engagement : " + i.l + " · Mis à jour : " + i.d + " · Source : " + i.src + "</div></div>" +
+          "<div class='val'>" + i.r + "<small>tendance 12 mois</small>" + spark(i.h, c) + "</div></div>";
+      }).join("");
+    }
+
+    var DR = {
+      comprendre: ["Comprendre", "Pourquoi déclarer ?", "Lire l’essentiel"],
+      voir: ["Voir", "Où va mon argent ?", "Explorer les chiffres"],
+      participer: ["Participer", "Donner mon avis", "Donner mon avis"],
+      agir: ["Agir", "Déclarer, payer, suivre", "Faire ma démarche"]
+    };
+
+    function others(skip){
+      return "<div class='others'><b style='font-size:.9rem;color:var(--mut)'>Continuer avec</b><div class='doors'>" +
+        Object.keys(DR).filter(function(k){ return k !== skip; }).map(function(k){
+          var d = DR[k];
+          return "<a class='door" + (k === "agir" ? " main" : "") + "' href='#" + k + "'><div><h3>" + d[0] + "</h3><p>" + d[1] + "</p></div><b>" + d[2] + " →</b></a>";
+        }).join("") +
+        "</div></div>";
+    }
+
+    function fig(t, q, big, d, src, l, smallBig){
+      return "<div class='card'><div><h3>" + t + "</h3><div class='src' style='margin:4px 0 0'>" + q + "</div>" +
+        "<div class='big" + (smallBig ? " sm" : "") + "'>" + big + "</div><p style='margin:8px 0 0;font-size:.92rem'>" + d + "</p></div>" +
+        "<div class='card-foot'><span class='src' style='margin:0'>Source : " + src + "</span>" +
+        (l ? "<a href='#" + l + "'>Voir le détail →</a>" : "") + "</div></div>";
+    }
+
+    var SEED_PROPS = [
+      {t:"Simplification", s:"Retenue", x:"Pré-remplir automatiquement les attestations de retenue à la source sur le portail en ligne.", ts:1740100000000},
+      {t:"Transparence", s:"Examinée", x:"Publier chaque trimestre le détail des projets régionaux d’écoles et d’hôpitaux financés.", ts:1740000000000},
+      {t:"Services publics", s:"Reçue", x:"Mettre en place un accusé de réception horodaté avec suivi en temps réel des réclamations.", ts:1739900000000}
+    ];
+    var proposals = JSON.parse(lget("pc_proposals_v1") || "null") || SEED_PROPS.slice();
+    var sel = 0;
+
+    var V = {
+      accueil: function(){
+        return "<div class='hero'><div class='w'>" +
+          "<p class='kicker'>Données officielles Maroc 2025 · DGI · PLF 2025 · Éducation · Santé · Équipement</p>" +
+          "<h1>Je déclare, l’État rend des comptes.</h1>" +
+          "<p class='lead'>Le Pacte Contribuable transforme la déclaration en échange : le citoyen remplit ses obligations, l’État tient des engagements précis et vérifiables.</p>" +
+          "</div></div>" +
+          "<main><div class='w'>" +
+          "<h2 class='t'>Les trois chiffres clés</h2>" +
+          "<p class='sub'>Chiffres basés sur les données officielles marocaines 2025 : DGI, PLF 2025, ministères de l’Éducation, de la Santé et de l’Équipement.</p>" +
+          "<div class='g3'>" +
+          fig("Contribution", "Combien l’État collecte ?", "295 Md DH", "collectés en 2025, soit 21 DH par habitant et par jour", "DGI / PLF 2025, 2025", "comprendre", false) +
+          fig("Investissement", "Où va l’argent public ?", "Pour 100 DH", "30 école, 10 santé, 15 routes et transports, 45 autres", "PLF 2025, 2025", "voir", false) +
+          fig("Impact", "Quels résultats pour les citoyens ?", "12 400 · 27 000 · 48 000", "12 400 établissements scolaires · 27 000 lits hospitaliers · 48 000 km de routes en service en 2025, avec le détail par région", "Ministères de l’Éducation, de la Santé et de l’Équipement, 2025", "voir", true) +
+          "</div>" +
+          "<h3 class='s'>Le concept en trois objectifs</h3>" +
+          "<div class='g3'>" +
+          "<div class='card'><b>1. Créer un lien de confiance</b><p style='margin:6px 0 0;font-size:.92rem;color:var(--mut)'>Relation réciproque, engagements vérifiables grâce à des indicateurs publiés, ton respectueux sans jargon administratif ni culpabilisation.</p></div>" +
+          "<div class='card'><b>2. Expliquer l’utilité</b><p style='margin:6px 0 0;font-size:.92rem;color:var(--mut)'>La déclaration finance les services publics et garantit l’équité entre citoyens. Durée (10 min), gratuité et aide disponible : on rassure.</p></div>" +
+          "<div class='card'><b>3. Montrer l’impact</b><p style='margin:6px 0 0;font-size:.92rem;color:var(--mut)'>Des écoles (12 400), des lits d’hôpitaux (27 000), des routes (48 000 km) : l’usage concret des impôts par secteur et par région.</p></div>" +
+          "</div>" +
+          "<p class='sub' style='margin-top:14px'>Pour tous les contribuables, en particulier les nouveaux déclarants, les jeunes actifs et les personnes méfiantes envers l’administration. Principes directeurs : clarté, preuve, réciprocité, action.</p>" +
+          "<h3 class='s'>Les résultats attendus</h3>" +
+          "<div class='sc'><table><tr><th>Résultat attendu</th><th>Indicateur de réussite</th><th>Cible</th></tr>" +
+          "<tr><td><b>Sensibiliser à l’importance de la déclaration</b></td><td>Visites du site, portée de la campagne, % de citoyens qui savent à quoi sert l’impôt (enquête avant/après)</td><td class='num'><b>+15 %</b></td></tr>" +
+          "<tr><td><b>Renforcer la transparence</b></td><td>% du budget publié, régularité des publications</td><td class='num'><b>100 % en 2025</b></td></tr>" +
+          "<tr><td><b>Encourager le civisme fiscal</b></td><td>Taux de déclaration dans les délais, % de déclarations en ligne, baisse des retards</td><td class='num'><b>+5 points</b></td></tr>" +
+          "<tr><td><b>Construire une confiance durable</b></td><td>Taux de satisfaction, perception de confiance (enquête annuelle), nombre de propositions citoyennes retenues</td><td class='num'><b>70 % sur 3 ans</b></td></tr>" +
+          "</table></div>" +
+          "<p class='src'>Suivi : mesure de départ avant lancement, bilan à 6 mois puis chaque année. Les résultats sont publiés tels quels, y compris lorsque la cible n’est pas atteinte.</p>" +
+          "</div></main>";
+      },
+
+      comprendre: function(){
+        var q = [
+          ["Pourquoi déclarer ?", "La déclaration permet de financer les services publics (écoles, hôpitaux, routes) et de garantir l’équité entre citoyens."],
+          ["Combien de temps, quel coût ?", "Environ 10 minutes en ligne, gratuit, avec une aide et un accompagnement disponibles."],
+          ["Et si je me trompe ?", "Signalez l’erreur en ligne : c’est l’un de vos engagements, et l’administration vous accompagne pour régulariser votre situation."],
+          ["Et si je ne peux pas payer à temps ?", "Un citoyen en difficulté peut demander un délai de paiement ou un accompagnement, ce qui renforce la confiance plutôt que la sanction seule."]
+        ];
+        var C = [
+          ["Déclarer", "Déclarer ses revenus de façon exacte, dans les délais", "Transparence", "Publier chaque trimestre l’usage des recettes", "Date de dernière publication, % du budget détaillé"],
+          ["Payer", "Régler ses impôts à l’échéance", "Bonne gestion", "Utiliser l’argent public avec rigueur et rendre des comptes", "Exécution budgétaire, conclusions des audits publiés"],
+          ["Respecter", "Se conformer à ses obligations fiscales et signaler toute erreur", "Amélioration des services publics", "Améliorer les services financés par l’impôt", "Délai de remboursement, taux de satisfaction des usagers"],
+          ["", "", "Simplification administrative", "Réduire le temps et les pièces demandées", "Temps moyen de déclaration, % de démarches en ligne"]
+        ];
+        return "<main><div class='w'><h2 class='t'>Comprendre</h2><p class='sub'>Pourquoi déclarer ? Quels sont mes droits et devoirs ? L’essentiel en langage simple.</p>" +
+          "<div class='g2'>" +
+          fig("Contribution", "Combien l’État collecte ?", "295 Md DH", "collectés en 2025, soit 21 DH par habitant et par jour", "DGI / PLF 2025, 2025", "", false) +
+          "<div class='vid'><div><p class='kicker'>Format court · 90 secondes</p><h3 style='color:#fff;font-size:1.3rem'>« Pourquoi déclarer ? »</h3>" +
+          "<p style='color:#cdd8f5;font-size:.9rem;margin:8px 0 0'>Trois séquences claires pour comprendre comment la déclaration finance les services publics et protège l’équité fiscale.</p></div>" +
+          "<div><button type='button' class='btn' id='vbtn' style='background:var(--sa);color:#0d1b3d'>Lire le script de 90 secondes</button>" +
+          "<ol id='vscr' style='display:none;margin:12px 0 0;padding:10px 14px 10px 26px;background:rgba(255,255,255,.1);border-radius:8px;font-size:.82rem;color:#edf1fa'>" +
+          "<li><b>00–30 s :</b> 295 Md DH collectés en 2025, soit 21 DH par habitant et par jour.</li>" +
+          "<li><b>30–60 s :</b> Pour 100 DH : 30 DH école, 10 DH santé, 15 DH routes et transports, 45 DH services publics.</li>" +
+          "<li><b>60–90 s :</b> L’État publie ses résultats chaque trimestre, même lorsqu’un objectif n’est pas atteint.</li></ol></div></div></div>" +
+          "<h3 class='s'>Questions fréquentes</h3>" +
+          q.map(function(x, i){ return "<details" + (i ? "" : " open") + "><summary>" + x[0] + "</summary><p style='margin:8px 0 0;color:var(--mut);font-size:.92rem'>" + x[1] + "</p></details>"; }).join("") +
+          "<h3 class='s'>Le contrat de confiance État-Citoyen</h3><p class='sub'>Chaque devoir du citoyen est mis en face d’un engagement de l’État, avec son indicateur publié.</p>" +
+          "<div class='sc'><table><tr><th>Ce que le citoyen fait</th><th>Ce que l’État promet</th><th>Indicateur publié</th></tr>" +
+          C.map(function(r){ return "<tr><td>" + (r[0] ? "<b>" + r[0] + "</b><br><span style='color:var(--mut)'>" + r[1] + "</span>" : "") + "</td><td><b style='color:var(--bl)'>" + r[2] + "</b><br><span style='color:var(--mut)'>" + r[3] + "</span></td><td style='color:var(--mut)'>" + r[4] + "</td></tr>"; }).join("") +
+          "</table></div>" +
+          "<div class='card'><div style='display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap'><div><b>Fiche « droits et devoirs du contribuable »</b><div class='src' style='margin:2px 0 0'>Règles de réciprocité, preuve, honnêteté et droit à l’accompagnement.</div></div><button type='button' class='btn sec' id='cbtn'>Consulter la fiche</button></div>" +
+          "<div id='cbox' style='display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)' class='g2'>" +
+          "<div><b>Vos droits</b><ul style='margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:.9rem'><li>Information claire et gratuite sur la destination de l’impôt.</li><li>Droit à l’erreur signalée de bonne foi et accompagnement.</li><li>Réponse aux réclamations sous 30 jours (objectif officiel).</li><li>Demande de délai de paiement en cas de difficulté avérée.</li></ul></div>" +
+          "<div><b>Vos devoirs</b><ul style='margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:.9rem'><li>Déclarer ses revenus de façon exacte et dans les délais légaux.</li><li>Régler ses impôts à l’échéance prévue.</li><li>Signaler toute erreur constatée dans ses déclarations.</li><li>Conserver les justificatifs pendant la durée légale.</li></ul></div></div></div>" +
+          "<p class='src'>Un engagement non tenu est affiché tel quel dans le tableau de bord, accompagné du plan de correction.</p>" +
+          others("comprendre") + "</div></main>";
+      },
+
+      voir: function(){
+        return "<main><div class='w'><h2 class='t'>Voir</h2><p class='sub'>Où va mon argent ? Quels projets sont financés par secteur et par région en 2025 ?</p>" +
+          "<div class='g2'><div class='card' style='justify-content:flex-start'>" +
+          "<label for='amt'>Impôts payés sur l’année</label><input id='amt' type='number' min='0' value='12000' inputmode='numeric' class='num'>" +
+          "<label for='cur'>Monnaie</label><input id='cur' value='DH' maxlength='8'>" +
+          "<label for='reg'>Ma région</label><select id='reg'>" + REG.map(function(r){ return "<option>" + r.n + "</option>"; }).join("") + "</select>" +
+          "</div><div class='card' id='res'></div></div>" +
+          "<h3 class='s'>Pour 100 <span id='c2'>DH</span> d’impôts</h3>" +
+          "<p class='sub' style='margin-bottom:8px'>30 école · 10 santé · 15 routes et transports · 45 services publics et autres. Cliquez sur un bloc pour explorer.</p>" +
+          "<div class='bar' id='bar' role='group'></div>" +
+          "<h3 class='s'>Mon impôt en images</h3><p class='sub'>Traduire les montants collectés en réalités visibles dans la vie quotidienne.</p>" +
+          "<div class='g2' id='img'></div>" +
+          "<h3 class='s'>Impact national 2025</h3>" +
+          "<div class='card'><div class='src' style='margin:0'>Quels résultats pour les citoyens ?</div>" +
+          "<div class='g3' style='margin-top:12px'>" +
+          "<div><div class='big' style='margin:0'>12 400</div><div style='font-size:.9rem;margin-top:4px'>établissements scolaires</div></div>" +
+          "<div><div class='big' style='margin:0;color:var(--mt)'>27 000</div><div style='font-size:.9rem;margin-top:4px'>lits hospitaliers</div></div>" +
+          "<div><div class='big' style='margin:0;color:#a8641a'>48 000 km</div><div style='font-size:.9rem;margin-top:4px'>de routes en service en 2025</div></div>" +
+          "</div><div class='src'>Source : Ministères de l’Éducation, de la Santé et de l’Équipement, 2025</div></div>" +
+          "<h3 class='s'>Tableau de bord — Les indicateurs de suivi</h3>" +
+          "<p class='sub'>Un chiffre, une source, une date. Un résultat sous l’objectif est affiché tel quel avec sa tendance sur 12 mois.</p>" +
+          inds() + others("voir") + "</div></main>";
+      },
+
+      participer: function(){
+        return "<main><div class='w'><h2 class='t'>Participer</h2><p class='sub'>Donner mon avis et proposer des améliorations. Objectif officiel : 500 propositions examinées sous 30 jours, avec publication des suites données.</p>" +
+          "<div class='g3' style='margin-bottom:18px'>" +
+          "<div class='card'><div class='big' style='margin:0' id='n1'>0</div><span style='color:var(--mut);font-size:.9rem'>reçues</span></div>" +
+          "<div class='card'><div class='big' style='margin:0' id='n2'>0</div><span style='color:var(--mut);font-size:.9rem'>examinées</span></div>" +
+          "<div class='card'><div class='big' style='margin:0;color:var(--ok)' id='n3'>0</div><span style='color:var(--mut);font-size:.9rem'>retenues</span></div>" +
+          "</div>" +
+          "<div class='g2'>" +
+          "<form class='card' id='q'><div><h3>Questionnaire de satisfaction</h3><div class='src' style='margin:4px 0 0'>Objectif 2025 : 75 % d’usagers satisfaits.</div>" +
+          "<label>Votre dernière démarche était…</label><div class='stars' id='st' role='group' aria-label='Note sur 5'></div>" +
+          "<label for='qc'>Un commentaire ?</label><textarea id='qc' rows='2' maxlength='300' placeholder='Partagez votre expérience de déclaration ou de suivi…'></textarea></div>" +
+          "<div><button class='btn'>Envoyer mon avis</button><div class='msg' id='qm' role='status'></div></div></form>" +
+          "<form class='card' id='f'><div><h3>Boîte à idées</h3><div class='src' style='margin:4px 0 0'>Proposez une amélioration concrète sur les démarches ou la transparence.</div>" +
+          "<label for='th'>Thème</label><select id='th'><option>Simplification</option><option>Services publics</option><option>Transparence</option><option>Autre</option></select>" +
+          "<label for='tx'>Votre idée</label><textarea id='tx' rows='3' maxlength='600' placeholder='Décrivez votre proposition en quelques phrases…' required></textarea></div>" +
+          "<div><button class='btn'>Proposer</button><div class='msg' id='msg' role='status'></div></div></form>" +
+          "</div>" +
+          "<h3 class='s'>Consultations ouvertes et suites données</h3><div class='card' style='padding:0'><div id='pl'></div></div>" +
+          others("participer") + "</div></main>";
+      },
+
+      agir: function(){
+        var S = [
+          ["Réunir mes justificatifs", "Avant de commencer : attestations de revenus, CIN et relevés", "Préparez votre identifiant fiscal, votre attestation de salaire ou bilan et vos justificatifs de déduction."],
+          ["Déclarer en ligne", "Gratuit, environ 10 minutes sur le portail fiscal", "Connectez-vous à votre espace contribuable (Simpl-IR / Simpl-IS / Simpl-TVA) pour soumettre votre déclaration."],
+          ["Payer à l’échéance légale", "En ligne, par prélèvement ou au guichet bancaire", "Réglez votre impôt avant la date limite annuelle (ex. 30 avril pour l’IR annuel) pour éviter toute majoration."],
+          ["Suivre mon dossier", "Avancement du traitement et suivi des remboursements", "Consultez l’état d’avancement de votre dossier : l’objectif officiel de traitement est de 30 jours maximum."],
+          ["Faire une réclamation", "Engagement de réponse sous 30 jours", "Déposez une réclamation motivée en joignant vos pièces ; un suivi est assuré dans le tableau de bord."],
+          ["Demander un délai ou une aide", "Accompagnement personnalisé en cas de difficulté passagère", "Sollicitez un échéancier de paiement ou l’assistance d’un conseiller fiscal dès que vous anticipez une difficulté."]
+        ];
+        var d = JSON.parse(lget("pc_steps") || "[]");
+        return "<main><div class='w'><h2 class='t'>Agir</h2><p class='sub'>Accéder aux démarches et services fiscaux : déclaration en ligne, paiement, suivi de dossier, réclamation et demande de délai. Vos coches sont conservées sur cet appareil.</p>" +
+          "<div class='card' style='padding:0'>" +
+          S.map(function(s, i){
+            var k = d.indexOf(i) > -1;
+            return "<div class='chk" + (k ? " done" : "") + "'>" +
+              "<div style='flex:1'><label class='row'><input type='checkbox' data-i='" + i + "'" + (k ? " checked" : "") + ">" +
+              "<div><b class='step-t'>" + s[0] + "</b><br><small style='color:var(--mut)'>" + s[1] + "</small></div></label>" +
+              "<p class='det-p' id='det-" + i + "' style='display:none;margin:10px 0 0 32px;padding:10px 12px;background:var(--bg);border-radius:8px;font-size:.88rem;color:var(--mut)'>" + s[2] + "</p></div>" +
+              "<button type='button' class='btn sec det-b' data-i='" + i + "'>Détails</button></div>";
+          }).join("") +
+          "</div><p class='src'>Les délais de traitement et la satisfaction mesurés à l’issue de vos démarches alimentent le tableau de bord public.</p>" +
+          others("agir") + "</div></main>";
+      }
+    };
+
+    function bind(p){
+      if (p === "comprendre") {
+        $("#vbtn").onclick = function(){
+          var el = $("#vscr");
+          var open = el.style.display !== "none";
+          el.style.display = open ? "none" : "block";
+          $("#vbtn").textContent = open ? "Lire le script de 90 secondes" : "Masquer le résumé des 90 s";
+        };
+        $("#cbtn").onclick = function(){
+          var el = $("#cbox");
+          var open = el.style.display !== "none";
+          el.style.display = open ? "none" : "grid";
+          $("#cbtn").textContent = open ? "Consulter la fiche" : "Fermer la fiche";
+        };
+      }
+      if (p === "voir") {
+        var a = $("#amt"), r = $("#reg"), c = $("#cur");
+        function drawVoir(){
+          CUR = c.value.trim() || "DH";
+          var x = Math.max(0, Number(a.value) || 0);
+          var regObj = REG[r.selectedIndex] || REG[0];
+          $("#c2").textContent = CUR;
+          $("#res").innerHTML = "<div><h3 class='num'>Ma contribution : " + esc(MON(x)) + "</h3><div class='src' style='margin:2px 0 10px'>Répartition basée sur la loi de finances 2025 (Pour 100 DH)</div>" +
+            SECT.map(function(z){
+              return "<div style='display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(216,222,236,.6);font-size:.92rem'>" +
+                "<span><span class='sw' style='background:" + z.c + "'></span>" + z.n + " <small style='color:var(--mut)'>(" + z.v + " %)</small></span>" +
+                "<b class='num'>" + esc(MON(x * z.v / 100)) + "</b></div>";
+            }).join("") +
+            "</div><div class='src' style='margin-top:12px'><b style='color:var(--ink)'>Région " + esc(regObj.n) + " :</b> " + esc(regObj.s) + " (PLF 2025).</div>";
+
+          $("#bar").innerHTML = "";
+          SECT.forEach(function(z, i){
+            var b = document.createElement("button");
+            b.style.flex = z.v;
+            b.style.background = z.c;
+            b.textContent = z.v;
+            b.title = z.n;
+            b.setAttribute("aria-pressed", i === sel);
+            b.onclick = function(){ sel = i; drawVoir(); };
+            $("#bar").appendChild(b);
+          });
+
+          $("#img").innerHTML = SECT.map(function(z, i){
+            return "<div class='card' style='cursor:pointer;" + (i === sel ? "border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)" : "") + "' data-s='" + i + "'>" +
+              "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'>" +
+              "<b><span class='sw' style='background:" + z.c + "'></span>" + z.n + "</b>" +
+              "<b class='num' style='color:var(--bl)'>" + z.v + " " + esc(CUR) + " / 100</b></div>" +
+              "<div class='src' style='margin:8px 0 4px'>Image forte : " + z.img + "</div>" +
+              "<p style='margin:0;font-size:.92rem'>" + z.t + "</p>" +
+              "<div class='src'>Source : " + z.src + "</div></div>";
+          }).join("");
+          document.querySelectorAll("#img [data-s]").forEach(function(card){
+            card.onclick = function(){ sel = Number(card.getAttribute("data-s")); drawVoir(); };
+          });
+        }
+        a.oninput = drawVoir;
+        r.onchange = drawVoir;
+        c.oninput = drawVoir;
+        drawVoir();
+      }
+      if (p === "participer") {
+        var n = 0;
+        drawP();
+        var st = $("#st");
+        function stars(){
+          st.innerHTML = "";
+          for (var i = 1; i <= 5; i++) (function(i){
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = "★";
+            b.className = i <= n ? "on" : "";
+            b.setAttribute("aria-label", i + " sur 5");
+            b.onclick = function(){ n = i; stars(); };
+            st.appendChild(b);
+          })(i);
+        }
+        stars();
+        $("#q").onsubmit = function(e){
+          e.preventDefault();
+          var qm = $("#qm");
+          if (!n) { qm.className = "msg err"; qm.textContent = "Choisissez une note entre 1 et 5."; return; }
+          var ratings = JSON.parse(lget("pc_ratings_v1") || "[]");
+          ratings.unshift({n:n, x:$("#qc").value.trim(), ts:Date.now()});
+          lset("pc_ratings_v1", JSON.stringify(ratings));
+          qm.className = "msg";
+          qm.textContent = "Merci pour votre retour.";
+          n = 0; stars(); $("#qc").value = "";
+        };
+        $("#f").onsubmit = function(e){
+          e.preventDefault();
+          var tx = $("#tx").value.trim(), msg = $("#msg");
+          if (tx.length < 5) { msg.className = "msg err"; msg.textContent = "Veuillez décrire votre proposition (au moins 5 caractères)."; return; }
+          proposals.unshift({t:$("#th").value, x:tx, s:"Reçue", ts:Date.now()});
+          lset("pc_proposals_v1", JSON.stringify(proposals));
+          $("#tx").value = "";
+          msg.className = "msg";
+          msg.textContent = "Merci, votre proposition est enregistrée.";
+          drawP();
+        };
+      }
+      if (p === "agir") {
+        document.querySelectorAll(".chk input").forEach(function(c){
+          c.onchange = function(){
+            var d = [];
+            document.querySelectorAll(".chk input").forEach(function(x, i){ if (x.checked) d.push(i); });
+            lset("pc_steps", JSON.stringify(d));
+            c.closest(".chk").classList.toggle("done", c.checked);
+          };
+        });
+        document.querySelectorAll(".det-b").forEach(function(btn){
+          btn.onclick = function(){
+            var idx = btn.getAttribute("data-i");
+            var pEl = $("#det-" + idx);
+            var open = pEl.style.display !== "none";
+            pEl.style.display = open ? "none" : "block";
+          };
+        });
+      }
+    }
+
+    function drawP(){
+      var l = $("#pl"); if (!l) return;
+      $("#n1").textContent = proposals.length;
+      $("#n2").textContent = proposals.filter(function(p){ return p.s !== "Reçue"; }).length;
+      $("#n3").textContent = proposals.filter(function(p){ return p.s === "Retenue"; }).length;
+      l.innerHTML = proposals.slice(0, 10).map(function(p){
+        var col = p.s === "Retenue" ? "var(--ok)" : (p.s === "Examinée" ? "var(--bl)" : "var(--mut)");
+        return "<div class='prop'><div style='font-size:.8rem'><b>" + esc(p.t) + "</b> · <b style='color:" + col + "'>" + esc(p.s) + "</b></div><div style='margin-top:4px;font-size:.94rem'>" + esc(p.x) + "</div></div>";
+      }).join("");
+    }
+
+    function route(){
+      var p = location.hash.slice(1);
+      if (!V[p]) p = "accueil";
+      $("#app").innerHTML = V[p]();
+      document.querySelectorAll("#nav a, #tabs a").forEach(function(a){
+        a.removeAttribute("aria-current");
+        if (a.hash === "#" + p) a.setAttribute("aria-current", "page");
+      });
+      bind(p);
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+:root {
+  --daribati-crimson: #C92A32;
+  --daribati-crimson-deep: #B5222A;
+  --daribati-burgundy: #7D141B;
+  --daribati-burgundy-dark: #4A0A10;
+  --daribati-ivory: #F7ECEC;
+  --daribati-ivory-card: #FFF8F8;
+  --daribati-ivory-soft: #F3E2E2;
+  --daribati-ink: #2A0B0E;
+  --daribati-ink-muted: #6B363B;
+  --daribati-border: #DEC2C4;
+  --daribati-border-strong: #C92A32;
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-crimson: #C92A32;
+  --color-crimson-deep: #B5222A;
+  --color-burgundy: #7D141B;
+  --color-burgundy-dark: #4A0A10;
+  --color-ivory: #F7ECEC;
+  --color-ivory-card: #FFF8F8;
+  --color-ink: #2A0B0E;
+  --color-ink-muted: #6B363B;
+  --color-canvas: #F7ECEC;
+
+  /* Semantic compatibility aliases mapped to crimson-and-ivory editorial tokens */
+  --color-navy: #2A0B0E;
+  --color-navy-light: #4A0A10;
+  --color-cobalt: #C92A32;
+  --color-cobalt-glow: #B5222A;
+  --color-teal-civic: #9F2028;
+  --color-teal-bright: #C92A32;
+  --color-gold-premium: #D49B42;
+  --color-gold-deep: #96651B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--daribati-ivory);
+    color: var(--daribati-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[lang="ar"],
+  html[lang="ar"] body,
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[lang="ar"] .font-display {
+    font-family: "IBM Plex Sans Arabic", var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-pacte-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-pacte-sans {
+  font-family: "Figtree", system-ui, -apple-system, sans-serif;
+}
+
+/* Deep Crimson Editorial Hero Weave Pattern */
+.pacte-hero-pattern {
+  background-color: #6B1118;
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(255, 248, 248, 0.14), transparent 52%),
+    linear-gradient(135deg, #4A0A10 0%, #9E1C24 55%, #C92A32 100%);
+}
+
+/* Tactile Fine Film-Grain Noise Overlay (harmonized with crimson halftone waves) */
+.noise-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Halftone Wave CSS Fallback Pattern (45deg diagonal crimson dot matrix) */
+.halftone-wave-dots {
+  background-image: radial-gradient(rgba(181, 34, 42, 0.22) 1.2px, transparent 1.2px);
+  background-size: 9px 9px;
+}
+
+/* 2D Minimalist Animated Liquid Bottle Animations (Compositor-Only 60fps) */
+@keyframes waveSlideFront {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes waveSlideBack {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vesselWaveSurge {
+  0% {
+    transform: scaleY(1);
+  }
+  28% {
+    transform: scaleY(1.52);
+  }
+  62% {
+    transform: scaleY(0.86);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes vesselDropletFall {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.76, 0.82);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(0, calc(var(--drop-distance, 80px) * 0.08), 0) scale(0.95, 1.05);
+  }
+  88% {
+    opacity: 1;
+    transform: translate3d(0, calc(var(--drop-distance, 80px) * 0.94), 0) scale(0.88, 1.24);
+  }
+  100% {
+    transform: translate3d(0, var(--drop-distance, 80px), 0) scale(1.15, 0.72);
+    opacity: 0;
+  }
+}
+
+@keyframes vesselSplashArc {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  52% {
+    transform: translate3d(calc(var(--splash-dx, 10px) * 0.62), var(--splash-peak-y, -14px), 0) scale(1.05);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--splash-dx, 10px), 3px, 0) scale(0.32);
+    opacity: 0;
+  }
+}
+
+@keyframes vesselSurfaceRipple {
+  0% {
+    transform: scaleX(0.2);
+    opacity: 0.92;
+  }
+  65% {
+    transform: scaleX(1.02);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scaleX(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.65;
+  }
+  82% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(0, -38px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.liquid-wave-front {
+  animation: waveSlideFront 3.8s linear infinite;
+  will-change: transform;
+}
+
+.liquid-wave-back {
+  animation: waveSlideBack 5.6s linear infinite;
+  will-change: transform;
+}
+
+.vessel-wave-boost {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: vesselWaveSurge 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vessel-droplet {
+  animation: vesselDropletFall var(--drop-duration, 460ms) cubic-bezier(0.55, 0.04, 0.85, 0.38) forwards;
+  will-change: transform, opacity;
+}
+
+.vessel-splash-particle {
+  animation: vesselSplashArc 480ms cubic-bezier(0.22, 0.72, 0.38, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.vessel-surface-ripple {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: vesselSurfaceRipple 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.vessel-outline {
+  stroke: rgba(42, 11, 14, 0.3);
+  stroke-width: 1.65;
+  transition: stroke 200ms ease, stroke-width 200ms ease, filter 220ms ease;
+}
+
+.group:hover .vessel-outline,
+.vessel-outline-active {
+  stroke: #C92A32;
+  stroke-width: 1.95;
+  filter: drop-shadow(0 0 6px rgba(201, 42, 50, 0.35));
+}
+
+.vessel-base-glow {
+  opacity: 0.42;
+  transition: opacity 220ms ease, transform 220ms ease;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.group:hover .vessel-base-glow,
+.vessel-base-glow-active {
+  opacity: 0.78;
+  transform: scaleX(1.06);
+}
+
+.liquid-bubble-1 {
+  animation: bubbleRise 2.7s ease-in infinite;
+}
+
+.liquid-bubble-2 {
+  animation: bubbleRise 3.3s ease-in 0.9s infinite;
+}
+
+.liquid-bubble-3 {
+  animation: bubbleRise 3s ease-in 1.7s infinite;
+}
+
+.gold-shimmer-border {
+  background: linear-gradient(110deg, #C92A32 0%, #FFF8F8 45%, #B5222A 65%, #C92A32 100%);
+  background-size: 200% auto;
+  animation: goldShimmer 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-wave-front,
+  .liquid-wave-back,
+  .vessel-wave-boost,
+  .vessel-droplet,
+  .vessel-splash-particle,
+  .vessel-surface-ripple,
+  .liquid-bubble-1,
+  .liquid-bubble-2,
+  .liquid-bubble-3,
+  .gold-shimmer-border {
+    animation: none !important;
+  }
+  .vessel-droplet,
+  .vessel-splash-particle,
+  .vessel-surface-ripple {
+    opacity: 0 !important;
+  }
+}
+
+/* Custom Range Slider Styling for Sub-Sector Allocation */
+input[type="range"].daribati-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #EAD3D5;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].daribati-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #C92A32;
+  border: 2.5px solid #FFF8F8;
+  box-shadow: 0 2px 6px rgba(42, 11, 14, 0.34);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
+}
+
+input[type="range"].daribati-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: #2A0B0E;
+}
+
+input[type="range"].daribati-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #C92A32;
+  border: 2.5px solid #FFF8F8;
+  box-shadow: 0 2px 6px rgba(42, 11, 14, 0.34);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
+}
+
+/* Print Styles for Digital Tax Receipt */
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-receipt {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
