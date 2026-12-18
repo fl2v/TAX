@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { calculateTaxFromName } from '../utils/taxCalculator';
 import { HalftoneWaveBackground } from './HalftoneWaveBackground';
 
 export interface LoginSuccessPayload {
@@ -107,20 +108,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
   const requestServerTaxCalculation = useCallback(async (nameValue: string) => {
     const reqId = ++latestCalcRequestId.current;
+    const localTax = Math.max(0, Math.round(calculateTaxFromName(nameValue)));
+    setTotalTaxDue(localTax);
+
     try {
       const response = await fetch('/api/calculate-tax', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: nameValue }),
       });
-      if (!response.ok) return;
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || !contentType.includes('application/json')) return;
       const data = (await response.json()) as { totalTaxDue?: unknown };
       if (reqId !== latestCalcRequestId.current) return;
       if (typeof data.totalTaxDue === 'number' && Number.isFinite(data.totalTaxDue)) {
         setTotalTaxDue(Math.max(0, Math.round(data.totalTaxDue)));
       }
     } catch {
-      // Ignore transient network errors on blur
+      // Static hosting (e.g. GitHub Pages) uses local deterministic calculation
     }
   }, []);
 
@@ -156,6 +161,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
     setErrorMessage(null);
     setIsSubmitting(true);
 
+    const completeStaticLogin = () => {
+      const computedTax = Math.max(0, Math.round(calculateTaxFromName(trimmedUser)));
+      const staticToken = `static-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      setTotalTaxDue(computedTax);
+      onLoginSuccess({
+        username: trimmedUser,
+        totalTaxDue: computedTax,
+        token: staticToken,
+      });
+    };
+
     try {
       const response = await fetch('/api/login', {
         method: 'POST',
@@ -165,6 +181,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
           password,
         }),
       });
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        completeStaticLogin();
+        return;
+      }
 
       const data = (await response.json()) as {
         ok?: boolean;
@@ -194,7 +216,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
         token: data.token,
       });
     } catch {
-      setErrorMessage('Une erreur est survenue lors de la connexion.');
+      completeStaticLogin();
     } finally {
       setIsSubmitting(false);
     }

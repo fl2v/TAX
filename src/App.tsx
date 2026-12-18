@@ -25,6 +25,7 @@ import {
 import { calculateCivicRank } from './utils/civicRank';
 
 const STORAGE_KEY = 'daribati_portal_state_v1';
+const SESSION_AUTH_KEY = 'daribati_session_auth_v1';
 const VALID_PAGES: PactePage[] = [
   'accueil',
   'comprendre',
@@ -59,15 +60,36 @@ function readPageFromHash(): PactePage {
   return VALID_PAGES.includes(h) ? h : 'accueil';
 }
 
+function loadSessionAuth(): { token: string; taxBillDH: number } | null {
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_AUTH_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { token?: unknown; taxBillDH?: unknown };
+    if (typeof parsed.token === 'string' && parsed.token.length > 0) {
+      return {
+        token: parsed.token,
+        taxBillDH:
+          typeof parsed.taxBillDH === 'number' && Number.isFinite(parsed.taxBillDH)
+            ? parsed.taxBillDH
+            : 12000,
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
 export default function App() {
   const { t, dir, locale } = useLanguage();
   const pacteCopy = PACTE_COPY[locale];
   const pacteData = PACTE_DATA_L10N[locale];
   const persisted = useMemo(() => loadPersistedState(), []);
+  const savedSession = useMemo(() => loadSessionAuth(), []);
 
-  const [authToken, setAuthToken] = useState<string | null>(null);
+  const [authToken, setAuthToken] = useState<string | null>(savedSession?.token ?? null);
   const [activePage, setActivePage] = useState<PactePage>(readPageFromHash);
-  const [taxBillDH, setTaxBillDH] = useState<number>(1000);
+  const [taxBillDH, setTaxBillDH] = useState<number>(savedSession?.taxBillDH ?? 1000);
   const [taxCategory, setTaxCategory] = useState<TaxCategory>(
     'IS — Impôt sur les Sociétés'
   );
@@ -254,8 +276,17 @@ export default function App() {
   };
 
   const handleLoginSuccess = ({ username, totalTaxDue, token }: LoginSuccessPayload) => {
+    const resolvedBill = totalTaxDue > 0 ? totalTaxDue : 12000;
     setAuthToken(token);
-    setTaxBillDH(totalTaxDue > 0 ? totalTaxDue : 12000);
+    setTaxBillDH(resolvedBill);
+    try {
+      window.sessionStorage.setItem(
+        SESSION_AUTH_KEY,
+        JSON.stringify({ token, taxBillDH: resolvedBill })
+      );
+    } catch {
+      // Ignore storage errors
+    }
     if (username) {
       setProfile((prev) => ({
         ...prev,
@@ -268,7 +299,12 @@ export default function App() {
   const handleLogout = () => {
     const token = authToken;
     setAuthToken(null);
-    if (token) {
+    try {
+      window.sessionStorage.removeItem(SESSION_AUTH_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    if (token && !token.startsWith('static-')) {
       void fetch('/api/logout', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
